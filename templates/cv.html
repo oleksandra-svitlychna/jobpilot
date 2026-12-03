@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}CV{% endblock %}{% block body %}
+<h2>CV for: {{ job }}</h2><p class="hint">Only your real facts, in simple {{ p.english }} English. Edit the text or paste a CV from any AI and press Fact-check.</p>
+<form method="post" class="card"><input type="hidden" name="job" value="{{ job }}">
+<textarea class="cv" name="cv_text">{{ text }}</textarea>
+<p class="noprint"><button class="btn">✔ Fact-check this CV</button>
+<button type="button" class="btn alt" onclick="navigator.clipboard.writeText(document.querySelector('.cv').value)">Copy</button>
+<button type="button" class="btn alt" onclick="print()">Print</button></p></form>
+{% if issues is not none %}{% if issues %}<div class="banner bad"><b>Problems found</b><ul>{% for i in issues %}<li>{{ i }}</li>{% endfor %}</ul>
+<p><b>Fix prompt:</b> {{ fix }}</p></div>{% else %}<div class="banner ok"><b>✔ No invented facts found.</b> Still read it yourself and rewrite in your own style.</div>{% endif %}{% endif %}
+<h2>Cover letter</h2><div class="card"><pre style="white-space:pre-wrap;margin:0;font:inherit">{{ letter }}</pre>
+<p class="hint">{{ 'Written by AI and fact-checked.' if by_ai else 'Template based on your facts. Set ANTHROPIC_API_KEY for AI-written letters.' }}</p></div>
+{% endblock %}

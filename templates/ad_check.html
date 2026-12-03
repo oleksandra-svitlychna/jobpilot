@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Ad Checker{% endblock %}{% block body %}
+<h2>Job Ad Checker</h2><p class="hint">Paste a real job ad. JobPilot looks for things that are too hard for a beginner.</p>
+<form method="post" class="card"><textarea name="ad" placeholder="Paste the job ad here...">{{ text }}</textarea><p><button class="btn">Check ad</button></p></form>
+{% if res %}<div class="banner {{ res[0] }}"><b>{{ res[1] }}</b>
+{% if res[2] %}<ul>{% for f in res[2] %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+{% endblock %}

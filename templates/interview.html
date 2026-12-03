@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Interview{% endblock %}{% block body %}
+<h2>Interview practice</h2>
+<p>{% for x in questions %}<a class="tag" href="{{ url_for('interview', q=x) }}">{{ loop.index }}</a>{% endfor %}</p>
+<form method="post" class="card"><input type="hidden" name="q" value="{{ q }}"><h3>{{ q }}</h3>
+<textarea name="answer" placeholder="Answer in simple English...">{{ answer }}</textarea><p><button class="btn">Get feedback</button></p></form>
+{% if tips %}<div class="banner warn"><b>Feedback</b><ul>{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul>
+{% if ai %}<p><b>AI coach:</b> {{ ai }}</p>{% endif %}</div>{% endif %}
+{% endblock %}

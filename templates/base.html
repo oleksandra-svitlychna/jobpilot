@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}JobPilot{% endblock %} · JobPilot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><div class="wrap"><a class="logo" href="{{ url_for('index') }}">✈️ JobPilot</a>
+<a href="{{ url_for('agent_form') }}">Agent</a><a href="{{ url_for('jobs') }}">Jobs</a>
+<a href="{{ url_for('cv') }}">CV</a><a href="{{ url_for('ad_check') }}">Ad Checker</a>
+<a href="{{ url_for('prompts') }}">Prompt Lab</a><a href="{{ url_for('interview') }}">Interview</a></div></nav>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer class="wrap">JobPilot is a helper, and you are still the pilot. · Never share your passport number or home address.</footer>
+</body></html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Your smart helper in <span>the job search</span></h1>
+<p>An AI agent for students, graduates and career changers. Find realistic beginner jobs, write an honest CV in simple English and practice interviews.</p>
+<a class="btn" href="{{ url_for('agent_form') }}">Start with JobPilot</a></section>
+<h2>The problem</h2><div class="grid">
+<div class="card"><h3>✍️ Writing a CV</h3><p>Hard to start and hard to get right.</p></div>
+<div class="card"><h3>📢 Too many ads</h3><p>Unclear which of your skills the market needs.</p></div>
+<div class="card"><h3>🇬🇧 Fear of English</h3><p>English CVs and interviews feel risky.</p></div></div>
+<h2>How it works</h2><div class="grid">
+<div class="card"><div class="num">1</div><h3>Tell</h3><p>Skills, education, experience, English level.</p></div>
+<div class="card"><div class="num">2</div><h3>Filter</h3><p>City, format, hours. Too hard jobs are removed.</p></div>
+<div class="card"><div class="num">3</div><h3>Get results</h3><p>Job ideas, CV, cover letter, interview practice.</p></div>
+<div class="card"><div class="num">4</div><h3>Check</h3><p>AI is artificial, your intelligence is real.</p></div></div>
+<h2>Benefits and risks</h2><div class="grid">
+<div class="card"><h3 class="ok">Benefits</h3><p>Saves time · Helps with English · Makes the search clear and less stressful · Reduces interview anxiety</p></div>
+<div class="card"><h3 class="warn">Risks: always check</h3><p>AI may invent facts or jobs · Texts sound similar, so rewrite in your own style · No passport number or home address</p></div></div>
+<h2>Next steps</h2><p class="hint">Connect to job websites · add more languages · give feedback on finished CVs.</p>
+<p class="hint">Team: Anastasiia Khilchuk, Nadiia Tereshchenko, Yelyzaveta Tverezovska, Oleksandra Svitlychna.</p>
+{% endblock %}

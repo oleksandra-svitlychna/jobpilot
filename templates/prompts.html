@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Prompt Lab{% endblock %}{% block body %}
+<h2>Prompt Lab: Role · Goal · Facts · Format · Rules</h2>
+<div class="grid"><div class="card"><h3 class="bad">Simple</h3><p>“Write my CV.”<br>Too little information: a generic CV with no details and possibly wrong facts.</p></div>
+<div class="card"><h3 class="ok">Improved</h3><p>Role, goal, your real facts, format and rules. “Do not invent anything. Ask me questions.”</p></div></div>
+<form method="post" class="card" style="margin-top:16px">
+<label>Role</label><input name="role" value="{{ f.role or 'a career coach' }}">
+<label>Goal</label><input name="goal" value="{{ f.goal or 'Write a one-page CV in English for a part-time remote customer support job.' }}">
+<label>Facts</label><textarea name="facts" style="min-height:80px">{{ f.facts or '20 years old, university student, chatting in writing, Ukrainian native, English A2-B1' }}</textarea>
+<label>Format</label><input name="fmt" value="{{ f.fmt or 'One page: Summary, Skills, Education, Experience, Languages' }}">
+<label>Rules</label><input name="rules" value="{{ f.rules or 'Use simple words (A2-B1).' }}">
+<p><button class="btn">Build prompt</button></p></form>
+{% if out %}<div class="card"><h3>Your prompt</h3><pre id="o" style="white-space:pre-wrap;font:inherit">{{ out }}</pre>
+<button class="btn sm alt" onclick="navigator.clipboard.writeText(document.getElementById('o').innerText)">Copy</button></div>{% endif %}
+{% endblock %}

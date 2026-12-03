@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Jobs{% endblock %}{% block body %}
+<h2>JobPilot results</h2>
+<div class="card"><h3>What the agent did</h3><ol class="steps">{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+{% if r.note %}<p class="warn">{{ r.note }}</p>{% endif %}</div>
+<h2>Beginner jobs for you</h2>
+{% if not r.kept %}<p>No match yet. <a href="{{ url_for('agent_form') }}">Add more skills</a>.</p>{% endif %}
+<div class="grid">{% for j in r.kept %}<div class="card"><h3>{{ j.title }}</h3><p>{{ j.tasks }}</p>
+<p style="margin-top:8px">{% for f in j.fit %}<span class="tag">{{ f }}</span>{% endfor %}</p>
+<p style="margin:10px 0"><a class="btn sm" href="{{ url_for('cv', job=j.title) }}">Build CV</a>
+<a class="btn sm alt" href="{{ url_for('interview') }}">Practice</a></p>
+<p class="hint">Search: {% for n,u in j.links %}<a href="{{u}}" target="_blank" rel="noopener">{{n}}</a> {% endfor %}</p></div>{% endfor %}</div>
+{% if r.removed %}<h2>Removed by JobPilot</h2>
+<div class="card">{% for t,why in r.removed %}<p><b class="bad">✕ {{ t }}</b> — {{ why }}</p>{% endfor %}</div>{% endif %}
+<p><a href="{{ url_for('ad_check') }}">Found a real ad? Check it →</a></p>
+{% endblock %}

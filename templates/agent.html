@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Agent{% endblock %}{% block body %}
+<h2>Tell JobPilot about you</h2><p class="hint">Use only real facts. Do not enter a passport number or home address.</p>
+<form method="post" class="card">
+<div class="row"><div><label>Name (optional)</label><input name="name" value="{{ p.name }}"></div>
+<div><label>Age</label><input type="number" name="age" min="14" max="99" value="{{ p.age or 20 }}"></div>
+<div><label>City (optional)</label><input name="city" value="{{ p.city }}"></div></div>
+<div class="row"><div><label>Education</label><input name="education" value="{{ p.education or 'University student' }}"></div>
+<div><label>Work format</label><select name="fmt">{% for v,l in [('remote','Remote'),('hybrid','Hybrid'),('any','Any')] %}<option value="{{v}}" {{ 'selected' if p.fmt==v }}>{{l}}</option>{% endfor %}</select></div>
+<div><label>Hours per week</label><input type="number" name="hours" min="5" max="40" value="{{ p.hours or 15 }}"></div>
+<div><label>English level</label><select name="english">{% for l in levels %}<option {{ 'selected' if (p.english or 'A2-B1')==l }}>{{ l }}</option>{% endfor %}</select></div></div>
+<label>Your skills</label><div class="checks">{% for id,(label,_) in skills.items() %}
+<label><input type="checkbox" name="skills" value="{{id}}" {{ 'checked' if id in (p.skills or []) }}> {{ label }}</label>{% endfor %}</div>
+<label>Other skills (comma separated)</label><input name="extra" value="{{ (p.extra or [])|join(', ') }}">
+<label>Work experience (leave empty if none)</label><textarea name="experience" style="min-height:70px">{{ p.experience }}</textarea>
+<p><button class="btn">Find jobs for me →</button></p></form>
+{% endblock %}
